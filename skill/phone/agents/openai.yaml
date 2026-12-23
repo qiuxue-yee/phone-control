@@ -1,0 +1,6 @@
+interface:
+  display_name: "Phone"
+  short_description: "用 USB 数据线从 Windows 操作 iPad 或 iPhone：看屏幕、点按、打字、开 App、备份照片"
+  default_prompt: "使用 $phone 操作设备。"
+policy:
+  allow_implicit_invocation: false

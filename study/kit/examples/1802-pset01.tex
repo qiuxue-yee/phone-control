@@ -1,0 +1,103 @@
+% Example for studyproblems.sty: MIT OCW 18.02SC Problem Set 1, Part II (CC BY-NC-SA, ocw.mit.edu).
+% Build: phone study kit tex study\kit\examples\1802-pset01.tex
+\documentclass[11pt]{article}
+\usepackage{studyproblems}
+\StudySetup{18.02 Multivariable Calculus}{Problem Set 1}
+\begin{document}
+
+\DocTitle{Problem Set 1 --- Part II}
+  {Vectors, dot product, cross product}
+  {MIT OpenCourseWare 18.02SC, Fall 2010}
+
+\PartTitle{Problems}
+
+\Must
+\begin{problem}{Problem 1}{5 pts}
+Find the dihedral angle between two faces of a regular tetrahedron.
+\end{problem}
+\Space{4.4cm}
+
+\begin{problem}{Problem 2}{2 + 3 pts}
+\Sub{a} Show that the \emph{polarization identity}
+\[ \tfrac14\left(|\mathbf u+\mathbf v|^2-|\mathbf u-\mathbf v|^2\right)=\mathbf u\cdot\mathbf v \]
+holds for any two $n$-vectors $\mathbf u$ and $\mathbf v$. (Use vector algebra, not components.)
+\end{problem}
+\Space{2.6cm}
+\begin{problem}{}{}
+\Sub{b} Given two non-zero vectors $\mathbf u$ and $\mathbf v$, give the formula for the unit vector
+which bisects the (smaller) angle between $\mathbf u$ and $\mathbf v$.
+(Use $\hat{\mathbf u}$ for the unit vector in the $\mathbf u$-direction.)
+\end{problem}
+\Space{3cm}
+
+\newpage
+\begin{problem}{Problem 3}{3 + 2 pts}
+Tacking is how a sailboat travels against the wind. The component of the wind perpendicular
+to the sail pushes on the sail; the keel lets the boat move only along its own axis, so only the
+component of that force along the axis pushes the boat. Mathematically: project the wind
+$\mathbf w=a\,\mathbf i$ onto the line $l_s$ perpendicular to the sail, then project the result onto
+the boat's axis $l_B$. Here $0\le\alpha<\pi/2$ and $0\le\beta<\pi/2$ as in the sketch.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=latex,line width=.5pt]
+  \draw[->,gray] (-0.4,0) -- (3.6,0) node[right,black] {$x$};
+  \draw[->,gray] (0,-0.4) -- (0,2.6) node[above,black] {$y$};
+  \draw[->,thick] (-1.9,-0.9) -- (-0.4,-0.9) node[midway,below] {$\mathbf w=a\,\mathbf i$};
+  \draw (0,0) -- (25:3.4) node[right] {$l_s$};
+  \draw (0,0) -- (70:2.7) node[above] {$l_B$};
+  \draw (0.9,0) arc (0:25:0.9); \node at (12:1.15) {$\alpha$};
+  \draw (25:1.35) arc (25:70:1.35); \node at (48:1.6) {$\beta$};
+\end{tikzpicture}
+\end{center}
+
+\Sub{a} Let $\mathbf w_1$ be the projection of $\mathbf w$ onto $l_s$. Show that $\mathbf w_1$ has no
+non-zero component in the direction opposite $\mathbf w$. (Showing the projections on the sketch is enough.)
+\end{problem}
+\Space{4cm}
+\begin{problem}{}{}
+\Sub{b} Find the projection of $\mathbf w_1$ onto $l_B$, explicitly in terms of $\alpha$ and $\beta$.
+What is the condition on $\alpha$ and $\beta$ for this projection to have a component in the
+$-\mathbf i$ direction? (Warm-up: try $\alpha=\beta=\pi/3$.)
+\end{problem}
+\Space{5cm}
+
+\newpage
+\PartTitle{Solutions}
+
+\begin{solution}{Problem 1}
+Inscribe the tetrahedron in the unit cube: vertices $(0,0,0)$, $(1,1,0)$, $(0,1,1)$, $(1,0,1)$.
+Take the faces $P_1\ni(0,0,0),(1,1,0),(1,0,1)$ and $P_2\ni(0,0,0),(1,1,0),(0,1,1)$. Their normals are
+\begin{align*}
+\mathbf n_1&=\langle1,0,1\rangle\times\langle1,1,0\rangle=\langle-1,1,1\rangle,\\
+\mathbf n_2&=\langle1,1,0\rangle\times\langle0,1,1\rangle=\langle1,-1,1\rangle.
+\end{align*}
+\[ \cos\theta=\frac{|\mathbf n_1\cdot\mathbf n_2|}{|\mathbf n_1|\,|\mathbf n_2|}=\frac13,
+   \qquad \theta=\cos^{-1}(1/3)\approx 70.5^\circ . \]
+The absolute value picks the smaller angle. Every regular tetrahedron is similar to this one,
+so the angle is the same.
+\end{solution}
+
+\begin{solution}{Problem 2}
+\Sub{a} Since $\mathbf u\cdot\mathbf v=\mathbf v\cdot\mathbf u$,
+\begin{align*}
+|\mathbf u+\mathbf v|^2&=(\mathbf u+\mathbf v)\cdot(\mathbf u+\mathbf v)=\mathbf u\cdot\mathbf u+2\,\mathbf u\cdot\mathbf v+\mathbf v\cdot\mathbf v,\\
+|\mathbf u-\mathbf v|^2&=(\mathbf u-\mathbf v)\cdot(\mathbf u-\mathbf v)=\mathbf u\cdot\mathbf u-2\,\mathbf u\cdot\mathbf v+\mathbf v\cdot\mathbf v.
+\end{align*}
+Subtracting gives $|\mathbf u+\mathbf v|^2-|\mathbf u-\mathbf v|^2=4\,\mathbf u\cdot\mathbf v$.
+
+\Sub{b} $\hat{\mathbf u}$ and $\hat{\mathbf v}$ have the same length, so $\hat{\mathbf u}+\hat{\mathbf v}$
+bisects the angle (it is the diagonal of a rhombus). The unit bisector is
+$\dfrac{\hat{\mathbf u}+\hat{\mathbf v}}{|\hat{\mathbf u}+\hat{\mathbf v}|}$.
+\end{solution}
+
+\begin{solution}{Problem 3}
+\Sub{a} $\mathbf w_1$ lies on $l_s$, which makes an acute angle $\alpha$ with $\mathbf i$, so
+$\mathbf w_1\cdot\mathbf i=a\cos^2\alpha\ge0$: it always points to the right.
+
+\Sub{b} $|\mathbf w_1|=a\cos\alpha$ and $|\mathbf w_2|=|\mathbf w_1|\cos\beta=a\cos\alpha\cos\beta$, so
+\[ \mathbf w_2=a\cos\alpha\cos\beta\,\langle\cos(\alpha+\beta),\ \sin(\alpha+\beta)\rangle . \]
+Its $\mathbf i$-component $a\cos\alpha\cos\beta\cos(\alpha+\beta)$ is negative exactly when
+$\alpha+\beta>\pi/2$.
+\end{solution}
+
+\end{document}

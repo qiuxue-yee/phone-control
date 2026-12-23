@@ -1,0 +1,182 @@
+% Example for studysheet.sty: 18.02 Exam 1 note sheet (one side), MIT OCW 18.02SC Unit 1.
+% Build: phone study kit tex study\kit\examples\1802-unit1-sheet.tex
+\documentclass{article}
+\usepackage{studysheet}
+\newcommand{\vv}[1]{\mathbf{#1}}
+\newcommand{\ve}[1]{\overrightarrow{#1}}
+\begin{document}
+\Tight
+\begin{multicols*}{3}
+
+\Block{Vectors}
+\Lbl{Vector} 有长度和方向，起点无所谓；$\vv A=\langle a_1,a_2,a_3\rangle=a_1\hat{\imath}+a_2\hat{\jmath}+a_3\hat k$
+\Lbl{两点} $\ve{PQ}=Q-P$（终点减起点）；$\ve{PQ}+\ve{QR}=\ve{PR}$
+\Lbl{Length} $|\vv A|=\sqrt{a_1^2+a_2^2+a_3^2}$；unit vector $\hat{\vv u}=\vv A/|\vv A|$
+\Lbl{运算} $\vv A+\vv B$ 头尾相接（平行四边形对角线）；$c\vv A$ 伸缩，$c<0$ 反向
+\Lbl{Midpoint} $M=\tfrac12(P+Q)$；$\ve{OM}=\tfrac12(\ve{OP}+\ve{OQ})$
+\Lbl{平行} $\vv A\parallel\vv B\iff\vv A=c\vv B\iff\vv A\times\vv B=\vv 0$
+
+\Block{Dot product}
+\Lbl{Def} $\vv A\cdot\vv B=a_1b_1+a_2b_2+a_3b_3=|\vv A||\vv B|\cos\theta$（结果是数）
+\Lbl{Laws} $\vv A\cdot\vv B=\vv B\cdot\vv A$；$\vv A\cdot(\vv B+\vv C)=\vv A\cdot\vv B+\vv A\cdot\vv C$；$\vv A\cdot\vv A=|\vv A|^2$
+\Lbl{Angle} $\cos\theta=\dfrac{\vv A\cdot\vv B}{|\vv A||\vv B|}$；$>0$ 锐角，$=0$ 直角，$<0$ 钝角
+\Lbl{$\perp$} $\vv A\perp\vv B\iff\vv A\cdot\vv B=0$
+\Lbl{展开} $|\vv A\pm\vv B|^2=|\vv A|^2\pm2\,\vv A\cdot\vv B+|\vv B|^2$（Law of cosines）
+\How{求 $\angle PQR$：顶点是 $Q$，用 $\ve{QP},\ve{QR}$（都从 $Q$ 出发），代入 $\cos\theta$}
+\Eg{$\langle1,2,-4\rangle\cdot\langle2,3,5\rangle=2+6-20=-12<0$ → 钝角}
+\Note{$\angle PQR$ 不要用 $\ve{PQ}$ 和 $\ve{QR}$，方向反了会得到补角}
+
+\Block{Components \& projection}
+\FigText{\begin{tikzpicture}[scale=.7]
+  \draw[->,thick] (0,0) -- (2.6,0) node[right] {$\vv u$};
+  \draw[->,thick] (0,0) -- (1.8,1.2) node[above] {$\vv A$};
+  \draw[densely dashed] (1.8,1.2) -- (1.8,0);
+  \draw[->,line width=1.1pt] (0,0) -- (1.8,0);
+  \draw (1.65,0) -- (1.65,.15) -- (1.8,.15);
+  \draw (.45,0) arc (0:33:.45); \node at (.62,.17) {$\theta$};
+\end{tikzpicture}}{%
+\textbf{Component} $\mathrm{comp}_{\vv u}\vv A=\vv A\cdot\hat{\vv u}=|\vv A|\cos\theta$（数，可负）\\[1pt]
+\textbf{Projection} $\mathrm{proj}_{\vv u}\vv A=(\vv A\cdot\hat{\vv u})\,\hat{\vv u}=\dfrac{\vv A\cdot\vv u}{\vv u\cdot\vv u}\,\vv u$}
+\Lbl{分解} $\vv A=\mathrm{proj}_{\vv u}\vv A+(\vv A-\mathrm{proj}_{\vv u}\vv A)$，后一项 $\perp\vv u$
+\Lbl{Bisector} 夹角平分线方向 $\hat{\vv u}+\hat{\vv v}$（菱形对角线）；单位化再除以长度
+\Lbl{Work} $W=\vv F\cdot\ve{PQ}$
+
+\Block{Determinants: area \& volume}
+\Lbl{$2\times2$} $\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$ = 平行四边形面积（带符号）
+\Lbl{$3\times3$} 按第一行展开：$a_1\begin{vmatrix}b_2&b_3\\c_2&c_3\end{vmatrix}-a_2\begin{vmatrix}b_1&b_3\\c_1&c_3\end{vmatrix}+a_3\begin{vmatrix}b_1&b_2\\c_1&c_2\end{vmatrix}$
+\Lbl{Volume} $\det(\vv A,\vv B,\vv C)=\vv A\cdot(\vv B\times\vv C)$ = 平行六面体体积（带符号）
+\Lbl{Tetra} 四面体体积 $=\tfrac16|\det|$；三角形面积 $=\tfrac12|\det|$
+\Lbl{$=0$} $\det=0\iff$ 三个向量共面（行线性相关）$\iff$ 体积为 0
+\Lbl{行变换} 交换两行 $\times(-1)$；某行 $\times k$ 则 $\det\times k$；行加行不变
+\Fig{\begin{tikzpicture}[scale=.5]
+  \coordinate (U) at (2.6,0); \coordinate (V) at (1,.8); \coordinate (W) at (.35,1.6);
+  \draw[gray] (U) -- ($(U)+(V)$) -- (V); \draw[gray] (W) -- ($(W)+(U)$) -- ($(W)+(U)+(V)$) -- ($(W)+(V)$) -- cycle;
+  \draw[gray] (U) -- ($(U)+(W)$); \draw[gray] ($(U)+(V)$) -- ($(U)+(V)+(W)$); \draw[gray] (V) -- ($(V)+(W)$);
+  \draw[->,thick] (0,0) -- (U) node[below] {$\vv A$}; \draw[->,thick] (0,0) -- (V) node[right] {$\vv B$};
+  \draw[->,thick] (0,0) -- (W) node[left] {$\vv C$};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[scale=.55]
+  \fill[howbg] (0,0) -- (2.2,.3) -- (3,1.4) -- (.8,1.1) -- cycle;
+  \draw[->,thick] (0,0) -- (2.2,.3) node[below] {$\vv A$};
+  \draw[->,thick] (0,0) -- (.8,1.1) node[left] {$\vv B$};
+  \draw[gray] (2.2,.3) -- (3,1.4) -- (.8,1.1);
+  \node at (1.5,.7) {\tiny area};
+\end{tikzpicture}}
+
+\Block{Cross product}
+\Lbl{Def} $\vv A\times\vv B=\begin{vmatrix}\hat{\imath}&\hat{\jmath}&\hat k\\a_1&a_2&a_3\\b_1&b_2&b_3\end{vmatrix}$（结果是向量）
+\Lbl{Length} $|\vv A\times\vv B|=|\vv A||\vv B|\sin\theta$ = 平行四边形面积
+\Lbl{Direction} 同时 $\perp\vv A,\vv B$，right-hand rule；$\vv B\times\vv A=-\vv A\times\vv B$
+\Lbl{Basis} $\hat{\imath}\times\hat{\jmath}=\hat k$，$\hat{\jmath}\times\hat k=\hat{\imath}$，$\hat k\times\hat{\imath}=\hat{\jmath}$；$\vv A\times\vv A=\vv 0$
+\Lbl{Triangle} $PQR$ 面积 $=\tfrac12|\ve{PQ}\times\ve{PR}|$
+\How{三角形面积：两条边都从同一顶点出发 → 叉乘 → 取长度 → 除以 2}
+\Chk{结果和两条边各点乘一次，都应为 0}
+\Eg{$\langle1,-1,1\rangle\times\langle0,-2,1\rangle=\langle1,-1,-2\rangle$；面积 $\tfrac12\sqrt6$}
+\Note{$\hat{\jmath}$ 那一项前面是负号：$-(a_1b_3-a_3b_1)$}
+
+\Block{Planes}
+\Lbl{Equation} 法向量 $\vv N=\langle a,b,c\rangle$，过 $P_0$：$\vv N\cdot(P-P_0)=0$，即 $ax+by+cz=d$
+\Fig{\begin{tikzpicture}[scale=.62]
+  \fill[howbg] (0,0) -- (3,0) -- (3.8,1) -- (.8,1) -- cycle;
+  \draw[gray] (0,0) -- (3,0) -- (3.8,1) -- (.8,1) -- cycle;
+  \fill (1.9,.5) circle (1.1pt) node[below] {$P_0$};
+  \draw[->,thick] (1.9,.5) -- (1.9,1.65) node[right] {$\vv N$};
+  \draw[->] (1.9,.5) -- (2.95,.78) node[right] {$P$};
+\end{tikzpicture}}
+\How{过 $P,Q,R$ 的平面：$\vv N=\ve{PQ}\times\ve{PR}$ → 写 $ax+by+cz=d$ → 代入 $P$ 求 $d$}
+\Chk{把 $Q,R$ 也代进去，都要满足}
+\Lbl{平行/垂直} 两平面平行 $\iff\vv N_1\parallel\vv N_2$；垂直 $\iff\vv N_1\cdot\vv N_2=0$
+\Lbl{夹角} 两平面夹角 = 两法向量夹角（取锐角，$\cos$ 用绝对值）
+\Lbl{Distance} 点 $P$ 到平面 $=\dfrac{|\ve{P_0P}\cdot\vv N|}{|\vv N|}$（$P_0$ 是平面上任一点）
+\Eg{过 $(1,1,1),(0,3,1),(0,1,4)$：$\vv N=\langle-1,2,0\rangle\times\langle-1,0,3\rangle=\langle6,3,2\rangle$，$6x+3y+2z=11$}
+\Lbl{判断} 点代入 $ax+by+cz-d$：正负号相同 → 在平面同一侧
+
+\Block{Lines}
+\Lbl{Param.} 过 $P_0$、方向 $\vv v$：$\vv r(t)=P_0+t\vv v$，即 $x=x_0+tv_1,\ldots$
+\Lbl{两点} 方向 $\vv v=\ve{PQ}$；$t=0$ 在 $P$，$t=1$ 在 $Q$
+\How{线 $\cap$ 面：把 $x(t),y(t),z(t)$ 代入 $ax+by+cz=d$ → 解出 $t$ → 代回得交点}
+\Lbl{线 $\parallel$ 面} $\vv v\cdot\vv N=0$：要么无交点，要么整条线在面里（代一个点判断）
+\Lbl{线 $\perp$ 面} $\vv v\parallel\vv N$
+\FigText{\begin{tikzpicture}[scale=.5]
+  \fill[howbg] (0,0) -- (3,0) -- (3.7,1) -- (.7,1) -- cycle; \draw[gray] (0,0) -- (3,0) -- (3.7,1) -- (.7,1) -- cycle;
+  \draw[thick] (.6,2.1) -- (2.6,-.6); \fill (1.85,.4) circle (1.3pt);
+  \draw[->,thick] (.6,2.1) -- (1.1,1.42) node[right] {\tiny$\vv v$};
+\end{tikzpicture}}{代入后 $t$ 的方程：一个解 → 一个交点；$0=0$ → 线在面内；$0=$ 非零 → 平行无交点}
+
+\Block{Matrices}
+\Lbl{Product} $(AB)_{ij}$ = $A$ 的第 $i$ 行 $\cdot$ $B$ 的第 $j$ 列；$(m\times n)(n\times p)=m\times p$
+\Lbl{Laws} $AB\ne BA$（一般）；$(AB)C=A(BC)$；$(AB)^T=B^TA^T$；$(AB)^{-1}=B^{-1}A^{-1}$
+\Lbl{Identity} $IA=AI=A$；$\det(AB)=\det A\det B$
+\Lbl{Rotation} $R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}$ 逆时针转 $\theta$；$R_{90^\circ}\hat{\imath}=\hat{\jmath}$
+\Lbl{含义} $A\vv x$ = $A$ 的列的组合：$x_1\vv a_1+x_2\vv a_2+x_3\vv a_3$
+
+\Block{Inverse matrix}
+\Lbl{Def} $AA^{-1}=A^{-1}A=I$；存在 $\iff\det A\ne0$
+\Lbl{$2\times2$ 逆} $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\dfrac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$
+\Lbl{Formula} $A^{-1}=\dfrac1{\det A}\operatorname{adj}A$，$\operatorname{adj}A$ = cofactor 矩阵的 transpose
+\How{minors（划掉行列求 $2\times2$ det）→ cofactors（乘棋盘符号 $\begin{smallmatrix}+&-&+\\-&+&-\\+&-&+\end{smallmatrix}$）→ transpose → 除以 $\det A$}
+\Chk{随便取 $A$ 的一行乘 $A^{-1}$ 的一列，对角位置得 1，其余得 0}
+\Note{最后一步别忘 transpose；$\det A$ 可以用第一行和它的 cofactors 顺手算出来}
+
+\Block{Linear systems $A\vv x=\vv b$}
+\Lbl{$\det A\ne0$} 唯一解 $\vv x=A^{-1}\vv b$
+\Lbl{$\det A=0$} 无解或无穷多解（三个平面没有公共点，或交成一条线）
+\Lbl{Homog.} $A\vv x=\vv 0$：$\det A\ne0$ 只有 $\vv x=\vv 0$；$\det A=0$ 有非零解
+\How{$\det A=0$ 时求非零解：两行叉乘 $\vv x=\vv r_1\times\vv r_2$（同时 $\perp$ 两行）}
+\Lbl{找参数} 让矩阵不可逆：令 $\det A=0$ 解出参数（例：$c$ 使 $\det=0$）
+\Eg{$\det\begin{pmatrix}1&3&c\\2&0&-1\\1&1&0\end{pmatrix}=0\Rightarrow c=1$}
+
+\Block{Parametric curves}
+\Lbl{Circle} $\langle a\cos t,\,a\sin t\rangle$；ellipse $\langle a\cos t,\,b\sin t\rangle$
+\Lbl{Cycloid} 半径 $a$ 的轮子滚动：$\langle a(t-\sin t),\ a(1-\cos t)\rangle$
+\Fig{\begin{tikzpicture}[scale=.36]
+  \draw[gray] (-.3,0) -- (13,0);
+  \draw[thick,domain=0:12.566,samples=80] plot ({\x-sin(\x r)},{1-cos(\x r)});
+  \draw (3.2,1) circle (1); \fill (3.2,1) circle (2pt);
+  \draw[->] (0,0) -- (3.2,0) node[midway,below] {\tiny $at$};
+  \draw[->] (3.2,1) -- ({3.2-sin(3.2 r)},{1-cos(3.2 r)});
+\end{tikzpicture}}
+\How{位置拆成几段简单向量相加：$\ve{OP}=\ve{OA}+\ve{AB}+\ve{BP}$（滚过的距离 + 到圆心 + 圆心到点）}
+\Lbl{速度} $\vv v=a\langle1-\cos t,\ \sin t\rangle$，speed $=2a|\sin\tfrac t2|$
+\Lbl{Cusp} $t=2\pi k$ 时 $\vv v=\vv 0$：点落地、停一下再离开（尖点）
+\Note{轮子滚过的弧长 = 地面走过的距离 $at$；角度从哪条线量起要先画图}
+
+\Block{Velocity, acceleration, arc length}
+\Lbl{Velocity} $\vv v=\dfrac{d\vv r}{dt}$；speed $\dfrac{ds}{dt}=|\vv v|$
+\Lbl{Tangent} $\vv T=\vv v/|\vv v|$；$\vv v=\dfrac{ds}{dt}\vv T$
+\Lbl{Accel.} $\vv a=\dfrac{d\vv v}{dt}$
+\Lbl{Arc len.} $s=\int_a^b|\vv r'(t)|\,dt$
+\How{求速度最大/最小：先算 $|\vv v|^2$（避开根号）→ 对 $t$ 求最值}
+\Lbl{乘积求导} $(\vv A\cdot\vv B)'=\vv A'\cdot\vv B+\vv A\cdot\vv B'$；$(\vv A\times\vv B)'=\vv A'\times\vv B+\vv A\times\vv B'$（顺序不能换）
+\Lbl{$|\vv r|$ 常数} $\vv r\cdot\vv r=c\Rightarrow2\vv r\cdot\vv r'=0\Rightarrow\vv r\perp\vv v$
+\How{证明某两个向量垂直：写出一个常数关系 → 两边对 $t$ 求导 → 得到点积为 0}
+
+\Block{Kepler's second law}
+\Lbl{Area rate} $\dfrac{dA}{dt}=\tfrac12|\vv r\times\vv v|$
+\Lbl{Central} $\vv a\parallel\vv r\iff(\vv r\times\vv v)'=\vv v\times\vv v+\vv r\times\vv a=\vv 0$
+\Lbl{结论} 等时间扫过等面积，且运动在同一平面内（$\vv r\times\vv v$ 方向不变）
+\FigText{\begin{tikzpicture}[scale=.5]
+  \draw (0,0) ellipse (2 and 1.2); \fill (-1.2,0) circle (2pt) node[below] {\tiny sun};
+  \fill[howbg] (-1.2,0) -- (1.6,.72) arc (21:47:2 and 1.2) -- cycle;
+  \draw[->,thick] (-1.2,0) -- (1.6,.72) node[right] {\tiny$\vv r$};
+\end{tikzpicture}}{扫过的小三角形面积 $\approx\tfrac12|\vv r\times\Delta\vv r|$，除以 $\Delta t$ 得 $\tfrac12|\vv r\times\vv v|$}
+
+\Block{Distances}
+\Lbl{点到线} 线过 $Q$、方向 $\vv v$：$d=\dfrac{|\ve{QP}\times\vv v|}{|\vv v|}$（平行四边形面积 ÷ 底）
+\Lbl{点到面} $d=\dfrac{|\ve{P_0P}\cdot\vv N|}{|\vv N|}$（$\ve{P_0P}$ 在 $\vv N$ 上的 component）
+\Lbl{两平行面} $ax+by+cz=d_1$ 与 $=d_2$：$d=\dfrac{|d_1-d_2|}{|\vv N|}$
+\Lbl{异面直线} $d=\dfrac{|\ve{P_1P_2}\cdot(\vv v_1\times\vv v_2)|}{|\vv v_1\times\vv v_2|}$（公垂线方向 $\vv v_1\times\vv v_2$）
+\FigText{\begin{tikzpicture}[scale=.55]
+  \draw[thick] (0,0) -- (3,0) node[right] {\tiny line};
+  \fill (.4,0) circle (1.3pt) node[below] {\tiny$Q$}; \fill (1.8,1.3) circle (1.3pt) node[above] {\tiny$P$};
+  \draw[->] (.4,0) -- (1.8,1.3); \draw[densely dashed] (1.8,1.3) -- (1.8,0) node[midway,right] {\tiny$d$};
+  \draw[->,thick] (.4,0) -- (1.4,0) node[below] {\tiny$\vv v$};
+\end{tikzpicture}}{\How{全部都是"一个向量投影到某个方向上"：找对方向（$\vv N$、$\vv v_1\times\vv v_2$），再取 component 的绝对值}}
+\Chk{距离 $\ge0$；点在面上时代入应得 0}
+
+\Block{Vector identities}
+\Lbl{Triple} $\vv A\cdot(\vv B\times\vv C)=\vv B\cdot(\vv C\times\vv A)=\vv C\cdot(\vv A\times\vv B)$（轮换不变）
+\Lbl{共面} $\vv A\cdot(\vv B\times\vv C)=0\iff$ 三向量共面；四点共面：三条边的 det $=0$
+
+\end{multicols*}
+\end{document}

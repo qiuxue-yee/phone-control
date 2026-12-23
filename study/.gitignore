@@ -1,0 +1,7 @@
+.deps/
+runs/
+__pycache__/
+*.pyc
+.browser/
+
+.study-env/

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Short entry point: ./phone <command> [args]   (see ./phone help)
+# phonec.py sends `phone live ...` straight to the running service; everything else runs phone.py
+# (no subshells here: each costs ~50-100 ms in Git Bash on Windows)
+case "${BASH_SOURCE[0]}" in */*) DIR="${BASH_SOURCE[0]%/*}" ;; *) DIR=. ;; esac
+export PYTHONIOENCODING=utf-8
+exec "$DIR/.venv/Scripts/python.exe" -S "$DIR/phonec.py" "$@"

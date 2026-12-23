@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phone-control"
+dynamic = ["version"]
+description = "Live screen frames and control of a USB iPad / iPhone from Python on Windows"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+dependencies = ["pymobiledevice3==11.77.5", "av>=14", "numpy>=2", "pillow>=11", "psutil>=6"]
+
+[tool.setuptools]
+packages = ["phone_control"]
+
+[tool.setuptools.dynamic]
+version = {attr = "phone_control.__version__"}

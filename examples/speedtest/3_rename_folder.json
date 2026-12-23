@@ -1,0 +1,18 @@
+{
+ "device": "ipad",
+ "app": "Goodnotes",
+ "budget": 0.5,
+ "max_steps": 40,
+ "goal": "把 Goodnotes 文稿最外层的文件夹「测速A」改名为「测速A2」。只改这一个文件夹的名字，不要移动、导出或把任何东西放进废纸篓。做完停在文稿最外层。",
+ "success": "文稿最外层有文件夹「测速A2」，没有「测速A」；屏幕停在文稿最外层。",
+ "verify": {
+  "type": "goodnotes",
+  "folder": "文稿",
+  "has": [
+   "文件夹 测速A2"
+  ],
+  "lacks": [
+   "测速A"
+  ]
+ }
+}

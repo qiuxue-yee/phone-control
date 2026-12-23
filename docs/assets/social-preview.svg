@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1120"/>
+      <stop offset="0.55" stop-color="#151c3a"/>
+      <stop offset="1" stop-color="#2a1f5c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.32" r="0.6">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#818cf8"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#dots)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <g transform="translate(250 92) scale(1.35)">
+    <g transform="translate(0 0)">
+      <rect x="0" y="0" width="168" height="124" rx="16" fill="#0f172a" stroke="#94a3b8" stroke-width="4"/>
+      <rect x="12" y="12" width="144" height="100" rx="6" fill="#f8fafc"/>
+      <path d="M24 34 q8 -8 16 0 t16 0 t16 0" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <path d="M24 56 h52 M84 56 h30" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <path d="M24 80 q10 -10 20 0 t20 0" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+      <path d="M96 84 l10 -14 l8 14" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="105" cy="78" rx="22" ry="17" fill="none" stroke="#ef4444" stroke-width="4"/>
+      <circle cx="84" cy="6" r="2" fill="#475569"/>
+    </g>
+    <path d="M184 62 H256" stroke="#818cf8" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+    <g transform="translate(274 4)">
+      <rect x="0" y="0" width="150" height="100" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="4"/>
+      <rect x="16" y="18" width="52" height="40" rx="4" fill="none" stroke="#f87171" stroke-width="3" stroke-dasharray="5 4"/>
+      <path d="M82 24 h52 M82 38 h40 M82 52 h48 M18 74 h112" stroke="#a5b4fc" stroke-width="4" stroke-linecap="round"/>
+      <path d="M62 100 l-6 18 h38 l-6 -18" fill="#1e293b" stroke="#94a3b8" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M44 120 h62" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <path d="M440 62 H512" stroke="#818cf8" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+    <g transform="translate(528 0)">
+      <path d="M14 0 h120 a14 14 0 0 1 14 14 v62 a14 14 0 0 1 -14 14 h-82 l-22 20 v-20 h-16 a14 14 0 0 1 -14 -14 v-62 a14 14 0 0 1 14 -14 z" fill="#0f766e" stroke="#5eead4" stroke-width="3"/>
+      <path d="M22 28 h100 M22 46 h80 M22 64 h56" stroke="#ccfbf1" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <text x="640" y="400" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="88" font-weight="700" fill="#f8fafc" letter-spacing="1">phone-control</text>
+  <text x="640" y="462" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" fill="#cbd5e1">Drive an iPad / iPhone from Windows over USB · circle a problem, ask ChatGPT</text>
+  <text x="640" y="510" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="28" fill="#cbd5e1">一根数据线操作 iPad / iPhone · 在 iPad 上圈题，整题发到 ChatGPT</text>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#e0e7ff">
+    <rect x="356" y="548" width="132" height="40" rx="20" fill="#312e81" stroke="#6366f1"/>
+    <text x="422" y="575" text-anchor="middle">/phone</text>
+    <rect x="504" y="548" width="132" height="40" rx="20" fill="#312e81" stroke="#6366f1"/>
+    <text x="570" y="575" text-anchor="middle">/study</text>
+    <rect x="652" y="548" width="132" height="40" rx="20" fill="#1e293b" stroke="#475569"/>
+    <text x="718" y="575" text-anchor="middle">Windows</text>
+    <rect x="800" y="548" width="132" height="40" rx="20" fill="#1e293b" stroke="#475569"/>
+    <text x="866" y="575" text-anchor="middle">iOS 17+</text>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+% studysheet.sty -- exam note sheets. The look:
+% letter landscape, 3 columns, 7.5pt Latin Modern + KaiTi, numbered light-gray topic bars, a narrow bold label
+% column, one line per fact, the "do it" line shaded, checks and warnings inside their own block, small figures.
+% No title line, no source tags, no separate "mistakes" block, no column rules, no dark fills.
+% Use: \documentclass{article} \usepackage{studysheet} ... \begin{multicols*}{3} ... \end{multicols*}
+%
+%   \Block{title}            topic bar, numbered 01, 02, ... automatically
+%   \Lbl{label} text         one fact: bold label left, text hangs after it
+%   \How{text}               shaded "▶ 做法" line: how to do this type, the steps in one or two lines
+%   \Chk{text}               "✓ 检查" line: how to check the answer
+%   \Note{text}              "注意" line: the trap, right where it happens
+%   \Eg{text}                "例" line: a tiny worked example
+%   \Fig{tikz}  \FigText{tikz}{text}   a small figure (alone, or with text beside it)
+%   \Tight / \Loose          nudge the vertical rhythm so every column ends at the bottom margin
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{studysheet}[2026/12/21 study kit note-sheet style]
+
+\RequirePackage[letterpaper,landscape,margin=0.3in]{geometry}
+\RequirePackage[fontset=none,heading=false,scheme=plain]{ctex}
+\setCJKmainfont{simkai.ttf}[Path=C:/Windows/Fonts/,AutoFakeBold=2.5]
+\RequirePackage{amsmath,amssymb,bm}
+\setmainfont{Latin Modern Roman}
+\RequirePackage{xcolor,tikz,multicol,array}
+\usetikzlibrary{calc,arrows.meta}
+
+\definecolor{bar}{gray}{0.86}
+\definecolor{howbg}{gray}{0.92}
+
+\pagestyle{empty}
+\AtBeginDocument{\fontsize{7.5}{9}\selectfont}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{10pt}
+\setlength{\fboxsep}{1.4pt}
+\setlength{\abovedisplayskip}{1pt}\setlength{\belowdisplayskip}{1pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}
+\setlength{\arraycolsep}{2pt}
+\renewcommand{\arraystretch}{0.9}
+\tikzset{every picture/.style={>={Stealth[length=3pt]},line width=.45pt,font=\scriptsize}}
+
+\newcounter{block}
+\newlength{\blockgap}\setlength{\blockgap}{2.5pt}
+\newcommand{\Block}[1]{\par\addvspace{\blockgap}\stepcounter{block}%
+  \noindent\colorbox{bar}{\makebox[\dimexpr\linewidth-2\fboxsep][l]{\strut\bfseries
+    \ifnum\value{block}<10 0\fi\theblock\ #1}}\par\nopagebreak\vspace{1pt}}
+
+\newlength{\lblw}\setlength{\lblw}{4.6em}
+\newcommand{\Lbl}[1]{\par\hangindent=\lblw\hangafter=1\noindent\makebox[\lblw][l]{\bfseries #1}\ignorespaces}
+\newcommand{\@shaded}[2]{\par\vspace{.6pt}\noindent\colorbox{howbg}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+  \hangindent=\lblw\hangafter=1\makebox[\lblw][l]{\bfseries #1}#2\strut}}\par\vspace{.6pt}}
+\newcommand{\How}[1]{\@shaded{$\blacktriangleright$\,做法}{#1}}
+\newcommand{\Chk}[1]{\Lbl{$\checkmark$\,检查}#1}
+\newcommand{\Note}[1]{\Lbl{注意}#1}
+\newcommand{\Eg}[1]{\Lbl{例}#1}
+\newcommand{\Fig}[1]{\par\vspace{1pt}{\centering #1\par}\vspace{1pt}}
+\newcommand{\FigText}[2]{\par\vspace{1pt}\noindent\begin{minipage}[c]{.4\linewidth}\centering #1\end{minipage}%
+  \hfill\begin{minipage}[c]{.57\linewidth}#2\end{minipage}\par\vspace{1pt}}
+\newcommand{\Tight}{\setlength{\blockgap}{1.2pt}}
+\newcommand{\Loose}{\setlength{\blockgap}{4pt}\setlength{\parskip}{.5pt}}
+\endinput

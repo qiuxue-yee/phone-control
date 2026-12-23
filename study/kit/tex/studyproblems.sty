@@ -1,0 +1,111 @@
+% studyproblems.sty -- workbooks, answer books, prediction papers, problem sets.
+% Look: quiet and plain. Everything black, page furniture gray, hairlines only; the star is the only colour.
+% Over each problem one line: its full source name ("HW 03 Q1"), the star, a hairline to the right margin.
+% Build with XeLaTeX (phone study kit tex / build).
+%
+% \usepackage{studyproblems}   Latin Modern, LaTeX's own look: matches the cropped course PDFs, so a book of
+%                              screenshots and typed lines reads as one. Chinese in KaiTi.
+%
+%   \StudySetup{course}{short title}        running header (left: course, right: short title)
+%   \AnswerBook                             an answer book: no writing space is added
+%   \DocTitle{title}{subtitle}{source}      title, and one gray line: course, subtitle, source
+%   \PartTitle{text}                        a section: "Rec 19 · Nov 4", "Set A" ...
+%   \begin{problem}{name}{points} ... \end{problem}  typed problem; name empty = next part of the last one
+%   \Must                                   the one marker: a star after the name ("likely on the exam")
+%   \Sub{a}  \Space{3.5cm}                  part label; writing space: at least this, and what is left over on the
+%                                           page is shared out (the page may break only after it)
+%   \begin{solution}{name} ... \end{solution}
+%   \CropItem[section]{name}{img}{space}{must}{scale}{shift}   first crop of a problem (studypdf.py writes these)
+%   \CropSub{img}{space}{scale}{shift}      a further piece of it; on a new page it says "HW 03 Q1 continued"
+%   \WholeItem{name}{pdf}{pages}{label}     a mock exam: the original pages, untouched
+%   \MissingAnswer{name}{date}              answer not released yet
+%   \begin{Contents} rows \end{Contents}    contents table: section & count & stars & page & box \\
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{studyproblems}[2026/12/22 study kit problems style]
+
+\RequirePackage[letterpaper,top=0.95in,bottom=0.85in,left=1in,right=1in,headsep=16pt,footskip=26pt]{geometry}
+\RequirePackage[fontset=none,heading=false,scheme=plain]{ctex}
+\setCJKmainfont{simkai.ttf}[Path=C:/Windows/Fonts/,AutoFakeBold=2]
+\xeCJKDeclareCharClass{Default}{"00B7,"2013,"2014}   % · – — spaced as in English
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{unicode-math}
+\RequirePackage{xcolor,graphicx,tikz,fancyhdr,framed,pdfpages,array,booktabs,refcount}
+\usetikzlibrary{calc,shapes.geometric}
+\setmainfont{Latin Modern Roman}
+\setmathfont{latinmodern-math.otf}
+\definecolor{accent}{HTML}{7A2E2E}   % the star, nothing else
+\definecolor{rule}{HTML}{C9C9C9}
+\definecolor{meta}{HTML}{757575}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+
+% running header and footer
+\newcommand{\@course}{}\newcommand{\@short}{}
+\newcommand{\StudySetup}[2]{\renewcommand{\@course}{#1}\renewcommand{\@short}{#2}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{meta}\@course}
+\fancyhead[R]{\footnotesize\color{meta}\@short}
+\fancyfoot[C]{\footnotesize\color{meta}\thepage}
+\renewcommand{\headrule}{}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\footnotesize\color{meta}\thepage}}
+
+\newif\if@dot
+\newcommand{\@joined}[1]{\if\relax\detokenize{#1}\relax\else\if@dot\enspace·\enspace\fi#1\@dottrue\fi}
+\newcommand{\DocTitle}[3]{\thispagestyle{first}%
+  {\fontsize{20}{24}\selectfont #1\par}\vspace{1pt}
+  {\small\color{meta}\@dotfalse\expandafter\@joined\expandafter{\@course}\@joined{#2}\@joined{#3}\par}\vspace{18pt}}
+
+\newcommand{\@parttitle}[1]{{\fontsize{13}{16}\selectfont\bfseries #1\par}}
+\newcommand{\PartTitle}[1]{\par\addvspace{16pt}\nopagebreak[4]\@parttitle{#1}\nopagebreak[4]\vspace{6pt}}
+
+% the line over a problem: name, star, hairline, and (typed papers) the points at its end
+\newif\if@must
+\newcommand{\Must}{\global\@musttrue}
+% the star is drawn, so every font shows it
+\newcommand{\StarMark}{\tikz[baseline=-.6ex]\node[star,star points=5,star point ratio=2.4,fill=accent,inner sep=0pt,minimum size=.8em]{};}
+\newcommand{\@hair}{{\color{rule}\leaders\hbox{\rule[.55ex]{1pt}{.4pt}}\hfill}}
+\newcommand{\@pname}{}
+\newcommand{\@nameline}[2]{\gdef\@pname{#1}%
+  {\small{\bfseries #1}\if@must\enspace\StarMark\fi\enspace\@hair
+   \if\relax\detokenize{#2}\relax\else\enspace{\footnotesize\color{meta}#2}\fi\par}\global\@mustfalse\nobreak\vspace{4pt}}
+
+% writing space stays with the part above it; the page may break only after the space
+\newcommand{\Space}[1]{\par\nobreak\vspace*{#1 plus 1fill}\penalty0\relax}
+\newcommand{\AnswerBook}{\renewcommand{\Space}[1]{\par\vspace{##1}\penalty0\relax}}
+
+% typed problems: a part never splits across pages
+\newenvironment{problem}[2]{\par\if\relax\detokenize{#1}\relax\addvspace{6pt}\else\addvspace{14pt}\fi
+  \noindent\begin{minipage}[t]{\linewidth}\setlength{\parskip}{5pt plus 1pt}%
+  \if\relax\detokenize{#1}\relax\else\@nameline{#1}{#2}\fi\ignorespaces}
+  {\end{minipage}\par}
+\newcommand{\Sub}[1]{(#1)\enspace\ignorespaces}
+\newenvironment{solution}[1]{\par\addvspace{12pt}\noindent\begin{minipage}[t]{\linewidth}\setlength{\parskip}{5pt plus 1pt}\@nameline{#1}{}\ignorespaces}{\end{minipage}\par}
+
+% cropped problems: each crop kept whole, at the place across the page it has in the original (shift, in pt)
+% optional [section title]: the title sits in the same box as the first problem, never alone at a page foot
+\newcounter{crop}
+\newcommand{\@crop}[3]{\stepcounter{crop}\label{crop\thecrop}\makebox[0pt][l]{\hspace*{#3pt}\includegraphics[scale=#2]{#1}}}
+\newcommand{\CropItem}[7][]{\par\noindent\begin{minipage}[t]{\linewidth}\setlength{\parskip}{0pt}%
+  \if\relax\detokenize{#1}\relax\else\@parttitle{#1}\vspace{10pt}\fi
+  \ifnum#5=1 \Must\fi\@nameline{#2}{}\noindent\@crop{#3}{#6}{#7}\end{minipage}\Space{#4}}
+\newcommand{\CropSub}[4]{\par\noindent\begin{minipage}[t]{\linewidth}\setlength{\parskip}{0pt}%
+  \ifnum\getpagerefnumber{crop\the\numexpr\value{crop}+1}=\getpagerefnumber{crop\thecrop}\else
+    {\small{\bfseries\@pname}\enspace{\color{meta}continued}\enspace\@hair\par}\vspace{4pt}\fi
+  \noindent\@crop{#1}{#3}{#4}\end{minipage}\Space{#2}}
+\newcommand{\WholeItem}[4]{\clearpage
+  \includepdf[pages={#3},pagecommand={\thispagestyle{empty}},
+    picturecommand*={\put(40,30){\footnotesize\color{meta}#1%
+      \if\relax\detokenize{#4}\relax\else\label{#4}\fi}}]{#2}}
+\newcommand{\MissingAnswer}[2]{\par\noindent\begin{minipage}[t]{\linewidth}\@nameline{#1}{}%
+  {\small\color{meta}答案未发（#2 查过 Canvas）}\end{minipage}\par\vspace{14pt}}
+
+\newenvironment{Contents}{\par\vspace{4pt}\noindent\small
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrc@{}}
+  \toprule \textbf{Section} & \textbf{Problems} & \StarMark & \textbf{Page} & \textbf{Done} \\ \midrule}
+  {\bottomrule\end{tabular*}\par}
+
+% a worked template / remark: thin left rule only
+\newenvironment{example}{\def\FrameCommand{{\color{rule}\vrule width .6pt}\hspace{12pt}}%
+  \MakeFramed{\advance\hsize-\width\FrameRestore}}{\endMakeFramed}
+\endinput

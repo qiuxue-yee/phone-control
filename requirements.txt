@@ -1,0 +1,14 @@
+# Python 3.14 (Windows). Versions tested together on 2026-12-17.
+pymobiledevice3==11.77.5
+av==19.1.0
+numpy==2.5.5
+pillow==13.0.0
+psutil==7.2.2
+requests==2.34.2
+# OCR fallback when Windows OCR (zh-Hans) is not installed
+rapidocr==3.10.1
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+# study: background browser and PDF pages
+playwright==1.66.0
+pymupdf==2.2

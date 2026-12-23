@@ -1,0 +1,30 @@
+# secrets and personal data: never in git
+.env
+.env.*
+logs/
+personal/
+.claude/settings.local.json
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+/dist/
+.ruff_cache/
+.pytest_cache/
+# Study local inputs, runs and the dedicated browser profile
+/study/runs/
+/study/.browser/
+/study/.deps/
+/study/.study-env/
+/tests/replay/
+# system files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# study kit LaTeX by-products (the .tex examples are the source)
+/study/kit/examples/*.aux
+/study/kit/examples/*.log
+/study/kit/examples/*.pdf

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Study"
+  short_description: "圈题发 ChatGPT、批改模考，以及考情、押题卷、合并拆分练习本和 cheatsheet"
+  default_prompt: "使用 $study 处理这次复习。"
+policy:
+  allow_implicit_invocation: false
