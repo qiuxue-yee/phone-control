@@ -20,6 +20,6 @@ Installed from PyPI into the project's own `.venv` (`requirements.txt`); nothing
 | [ONNX Runtime](https://onnxruntime.ai) | runs the OCR models | MIT |
 | [OpenCV](https://opencv.org) (headless) | image matching | Apache-2.0 |
 | [Playwright](https://playwright.dev/python/) | the dedicated browser that sends questions to ChatGPT | Apache-2.0 |
-| [PyMuPDF](https://pymupdf.readthedocs.io) | reading PDF pages (`/study graded`) | AGPL-3.0 (or Artifex commercial) |
+| [PyMuPDF](https://pymupdf.readthedocs.io) | reading PDF pages (`/study`) | AGPL-3.0 (or Artifex commercial) |
 
 Because pymobiledevice3 is GPL-3.0 and PyMuPDF is AGPL-3.0, this project as a whole is distributed under AGPL-3.0.

@@ -27,7 +27,7 @@ def step(what, fn):
         ok, note = False, f"{type(e).__name__}: {e}"
     secs = time.monotonic() - t
     ROWS.append((ok, what, secs))
-    print(f"{'✅' if ok else '❌'} {what} — {note} ({secs:.1f}s)", flush=True)
+    print(f"{'ok   ' if ok else 'fail '} {what} — {note} ({secs:.1f}s)", flush=True)
     return ok
 
 

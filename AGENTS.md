@@ -4,7 +4,7 @@
 
 ## 怎么做事
 
-- 结构：`phone_control/` 是设备层（通用的画面、手势、OCR、DeepSeek、后台任务、核对）；`study/` 是学习层（只放认圈、拼题、发 ChatGPT）；`study/graded` 是批改。通用能力只写在设备层，不要为某个场景再造一套。
+- 结构：`phone_control/` 是设备层（通用的画面、手势、OCR、DeepSeek、后台任务、核对）；`study/` 是学习层（只放认圈、拼题、发 ChatGPT）；`study/graded` 是批改。通用能力只写在设备层，不要为某个场景再造一套。`phone_control/` 不许 import `study/`（`test_layers.py` 会查）。
 - 入口只有 `phone`（`phone.cmd`）。环境只有 `.venv`，测试只跑 `phone test`。
 - 每完成一个能验证的小步：先跑测试，再单独提交 git（已改未测要写明）。
 - 以真机和真实客户端的结果为准，离线测试只防回退。改动大、方向不明时，先讨论并写清楚，等用户拍板再动手。

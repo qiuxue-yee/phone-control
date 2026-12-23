@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 366" width="900" height="366" role="img" aria-label="两层：study 是应用，建在底层库 phone_control 上；底层库负责和 iPad、iPhone 打交道" font-family="Arial, 'Microsoft YaHei', 'PingFang SC', sans-serif" fill="#111">
+  <rect width="900" height="366" fill="#fff"/>
+  <g fill="none" stroke="#111" stroke-width="2">
+    <rect x="60" y="24" width="780" height="100"/>
+    <rect x="60" y="174" width="780" height="100"/>
+    <path d="M450 124v44m-7-10l7 11 7-11"/>
+    <path d="M450 274v36m-7-10l7 11 7-11"/>
+  </g>
+  <text x="84" y="62" font-size="22" font-weight="bold">study<tspan font-weight="normal" dx="12">应用</tspan></text>
+  <text x="84" y="90" font-size="17">认出红圈，在原 PDF 里找到那道题，发给 ChatGPT。</text>
+  <text x="84" y="112" font-size="17">还能批改、出练习本。</text>
+  <text x="470" y="156" font-size="17">只能上面用下面，不能反过来</text>
+  <text x="84" y="212" font-size="22" font-weight="bold">phone_control<tspan font-weight="normal" dx="12">底层库</tspan></text>
+  <text x="84" y="240" font-size="17">实时画面、点按和手势、识别文字、任务卡（由电脑核对结果）、</text>
+  <text x="84" y="262" font-size="17">记下做法、后台任务、照片备份。</text>
+  <text x="450" y="342" font-size="20" text-anchor="middle">iPad 或 iPhone，走 USB 或已配对的 WiFi</text>
+</svg>

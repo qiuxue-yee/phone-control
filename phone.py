@@ -61,7 +61,7 @@ HELP = """phone commands. NAME = exact accessibility name as `screen` shows it (
                                the replay. No device, no key; exit 1 on any failure
   check [-q]                   the device layer's offline tests only (part of `test`)
   skills sync | check          the /phone and /study skills from skill/ into Claude and Codex; check: no drift
-  release [--dry-run]          export the public copy, self-check it, push it as one fresh commit (`release help`)
+  release [--dry-run]          export the public copy, self-check it, add it to the public history as one commit (`release help`)
   run "CMD; CMD; ..."          several commands, stops at the first problem
   ax-off                       hide the green outline now (stop does it too)
   stop [--device X | --all]    stop the default device's service (or X's, or every one); others keep running
@@ -168,7 +168,7 @@ def main():
     if cmd == "skills":                              # the /phone and /study skills: one source in skill/
         from phone_control.skills import cli as _skills
         sys.exit(_skills(rest))
-    if cmd == "release":                             # the public copy: one fresh commit, self-checked first
+    if cmd == "release":                             # the public copy: self-checked, one commit per release
         try:
             from phone_control.release import cli as _release
         except ImportError:

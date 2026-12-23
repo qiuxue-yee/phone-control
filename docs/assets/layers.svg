@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 366" width="900" height="366" role="img" aria-label="Two layers: study, the application, is built on phone_control, the library, which talks to the iPad or iPhone" font-family="Arial, Helvetica, sans-serif" fill="#111">
+  <rect width="900" height="366" fill="#fff"/>
+  <g fill="none" stroke="#111" stroke-width="2">
+    <rect x="60" y="24" width="780" height="100"/>
+    <rect x="60" y="174" width="780" height="100"/>
+    <path d="M450 124v44m-7-10l7 11 7-11"/>
+    <path d="M450 274v36m-7-10l7 11 7-11"/>
+  </g>
+  <text x="84" y="62" font-size="22" font-weight="bold">study<tspan font-weight="normal" dx="12">the application</tspan></text>
+  <text x="84" y="90" font-size="17">Notices a red circle, finds the problem in the original PDF, sends it to ChatGPT.</text>
+  <text x="84" y="112" font-size="17">Also grades papers and makes practice books.</text>
+  <text x="470" y="156" font-size="17">imports, never the other way round</text>
+  <text x="84" y="212" font-size="22" font-weight="bold">phone_control<tspan font-weight="normal" dx="12">the library</tspan></text>
+  <text x="84" y="240" font-size="17">Live picture, taps and gestures, screen text, task cards with checks on the PC,</text>
+  <text x="84" y="262" font-size="17">saved methods, background jobs, photo backup.</text>
+  <text x="450" y="342" font-size="20" text-anchor="middle">iPad or iPhone, over USB or paired Wi-Fi</text>
+</svg>

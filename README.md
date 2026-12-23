@@ -1,107 +1,106 @@
-<p align="center">
-  <img src="docs/assets/banner.svg" alt="phone-control：用 Windows 电脑操作 iPad / iPhone，在 iPad 上圈题后整题发到 ChatGPT" width="100%">
-</p>
+# phone-control
 
-<p align="center">
-  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-4f46e5"></a>
-  <img alt="Windows" src="https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white">
-  <img alt="Python 3.14" src="https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white">
-  <img alt="iOS / iPadOS 17+" src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-17%2B-7c3aed?logo=apple&logoColor=white">
-</p>
+Control an iPad or iPhone from a Windows PC. Circle a problem in Goodnotes and ChatGPT explains it.
 
-<p align="center"><b>中文</b> · <a href="README.en.md">English</a></p>
+English · [中文](README.zh.md)
 
-用一根 USB 数据线，在 Windows 电脑上操作 iPad / iPhone；在 iPad 的 Goodnotes 里画个圈，整道题就自动发到 ChatGPT 的同一个对话里讲解。两件事共用一个程序 `phone`，在 Claude Code 或 Codex 里分别用 `/phone`、`/study` 调用。
+<p><img src="docs/assets/demo-tidy.gif" width="100%" alt="Line drawing: a sentence typed on the PC asks for three notebooks to be put into a new folder, and the iPad does it."></p>
 
-## ✨ 能做什么
+<p><img src="docs/assets/demo-circle.gif" width="100%" alt="Line drawing: a red circle is drawn around a step on the iPad. The whole problem appears in a ChatGPT window, followed by an explanation."></p>
 
-### 📱 `/phone` · 操作设备
+Both are drawings, not recordings. The sheet in the second one is a sample problem written for this page. The circle went through the real program offline, and the problem in the chat window is the picture it produced. The explanation below it was written by hand, not by ChatGPT. [build.py](docs/demo/build.py) makes both drawings.
 
-| 想做的事 | 怎么做 |
+## What it is for
+
+- Tidying notebooks, picking photos or changing a setting on an iPad takes many small taps. With **phone** you say what you want on the PC and the PC does the tapping.
+- Asking ChatGPT about a problem in Goodnotes means taking a screenshot, cropping it, sending it and explaining which step you mean. With **study** you draw a circle and keep working.
+
+phone is the library. study is an application built on it.
+
+<p><img src="docs/assets/layers.svg" width="100%" alt="Two layers: study, the application, is built on phone_control, the library, which talks to the iPad or iPhone over USB or Wi-Fi."></p>
+
+### phone
+
+A command line program and a Python library. In Claude Code or Codex, type `/phone` and what you want.
+
+| You want to | Command |
 |---|---|
-| 看屏幕、读出按钮和文件夹的名字 | `phone screen` 读名字，`phone look` 识别文字 |
-| 点一下、滑一下、打字、开 App | `phone tap 名字`、`phone live scroll down`、`phone type 文字`、`phone open 备忘录` |
-| 多步操作：翻页、多选、拖动、整理文件夹 | 写一张任务卡交给 DeepSeek 看画面去做（`phone agent start 卡.json`），做完由电脑核对 |
-| 把照片备份到电脑 | `phone backup`：只读设备，拷完逐个核对 |
-| iPhone 和 iPad 一起用、拔线后走 WiFi | `--device iphone`、`--device ipad`、`--wifi` |
+| read what is on the screen | `phone screen` (names of buttons), `phone look` (text recognition) |
+| tap, scroll, type, open an app | `phone tap NAME`, `phone live scroll down`, `phone type TEXT`, `phone open NAME` |
+| do a job with many steps | `phone agent start card.json`: DeepSeek looks at the live picture and acts, the PC checks the result |
+| repeat a job that worked, without a model | `phone method save`, then `phone agent start card.json --method NAME` |
+| copy photos to the PC | `phone backup` only reads from the device and checks every file |
+| use two devices, or no cable | `--device iphone`, `--device ipad`, `--wifi` |
 
-### ✏️ `/study` · 圈题问 ChatGPT
+It also works from your own Python code: see [examples/](examples/).
 
-- 在 Goodnotes 里用**红色激光笔**圈住卡住的那一步，不用圈整道题。
-- 电脑认出这个圈，从原 PDF 里切出整道题（没翻到的小问也有），加上当前屏幕，用蓝框标出圈的位置。原 PDF 来自 Goodnotes 存在 Google Drive 的备份；还没备份的，用一边看一边拼的内容。
-- 在后台发到 ChatGPT 的**同一个对话**里。专用浏览器一直最小化，不抢焦点，不动剪贴板。你接着在 iPad 上做题，在电脑上看讲解、追问。
-- `/study grade`：说 Goodnotes 里那一本的名字，从 Google Drive 备份取来逐题批，写明第一处错和标准写法。
+### study
 
-## 🔄 `/study` 是怎么工作的
+In Claude Code or Codex:
 
-```mermaid
-flowchart LR
-    A["iPad · Goodnotes<br/>红色激光笔画圈"] -- "USB" --> B["电脑认出这道题<br/>从原 PDF 切出整题<br/>蓝框标出位置"]
-    B --> C["ChatGPT<br/>同一对话里讲解"]
-```
+| Command | What it does |
+|---|---|
+| `/study` | Watches Goodnotes. Circle a step with the red laser pen, and the whole problem, cut from the original PDF, goes to one ChatGPT chat. The browser stays in the background. |
+| `/study grade` | Marks a notebook you filled in by hand and shows the first mistake in each problem. |
+| `/study review` | Collects the problems you asked about or lost points on, with similar ones. |
+| `/study makesheet` | Makes a practice book with a separate answer book, or a one-page summary, from your course PDFs. |
+| `/study intel`, `/study predict` | Looks up what an exam covers; writes a practice exam from past material. |
 
-## 🚀 三步开始
+study is for self-study and practice problems; follow your course's AI policy on homework.
 
-1. 装好 [Python 3.14](https://www.python.org)（或 [uv](https://docs.astral.sh/uv/)），以及 Microsoft Store 里的「Apple 设备」（提供 USB 驱动）。
-2. 在项目目录运行：
+## How it works
+
+**Finding the problem on the screen.** The screen shows part of a page, often covered with handwriting, and two exams made from one template look almost the same. study compares the picture with the original PDFs in your Goodnotes backup and accepts a page only if at least 82% of its print is found on the screen. In tests the right page reached 87% or more, and a different exam from the same template 76% at most. When nothing is certain, it sends the page without a problem number.
+
+**Not tapping when the picture has changed.** Between looking and tapping, a list can scroll or a dialog can open. A tap by position carries the frame that position was read from. Just before the tap, the area around that point is compared with the live picture, and if more than 2% of it has changed, nothing is sent. On the iPad, a second tap that used the old frame was refused with 83% of the area changed.
+
+**Repeating a job without a model.** When a job is done and the PC has confirmed the result, its steps can be saved. Next time the program follows them itself, looking for the same words or the same small picture before each tap, and hands over to the model only if something does not match. Four Goodnotes jobs first took 11.5 minutes and CNY 0.69. Repeated from saved steps, they took 3.0 minutes and CNY 0.
+
+## Measured
+
+| What | Result |
+|---|---|
+| Naming the circled problem, latest test, two sets of 30 simulated circles | in each set 25 of 30 named correctly, none named wrongly |
+| Circles drawn with an Apple Pencil on a real iPad, after the first indexing | 6 of 6 named correctly, pictures ready in 1.3 to 3.2 s |
+| Four Goodnotes jobs | first version 11.5 min, CNY 0.69; improved 4.8 min, CNY 0.24; from saved steps 3.0 min, CNY 0 |
+| Tapping by position over Wi-Fi | 20 of 20 on an iPad and 20 of 20 on an iPhone, about 2 s each |
+
+How each number was measured is in the [design notes](docs/设计.md#measurements) (in Chinese). They come from one PC, one iPad and one iPhone.
+
+## Install
+
+1. Install [Python 3.14](https://www.python.org) (or [uv](https://docs.astral.sh/uv/)), and Apple Devices from the Microsoft Store for the USB driver.
+2. In the project folder, run:
    ```powershell
    powershell -ExecutionPolicy Bypass -File install.ps1
    ```
-3. 插上 iPad / iPhone 并解锁，然后运行 `.\phone.cmd doctor`，照提示把每一项弄好。
+   It installs everything into the project's own `.venv` and adds `/phone` and `/study` to Claude Code and Codex.
+3. Plug in the iPad or iPhone, unlock it, and run `.\phone.cmd doctor`. It lists what is still missing, such as trusting the PC or turning on Developer Mode, and how to fix it.
+4. For study, run `.\phone.cmd study login` once and sign in to ChatGPT in the window that opens. Turn on Goodnotes' automatic backup to Google Drive and install Google Drive for desktop on the PC, so that the original PDFs can be found.
 
-之后在 Claude Code 或 Codex 里输入 `/phone 往下滑一点`，或者 `/study` 开始圈题。
+`phone agent` also needs a DeepSeek key in a file named `.env`: `DEEPSEEK_API_KEY=sk-...`. By default it spends at most CNY 2 on a job and CNY 10 a day.
 
-<details>
-<summary><b>安装细节</b></summary>
+`.\phone.cmd help` lists every command. `.\phone.cmd test` runs the offline tests; it needs no device, key or network.
 
-- `install.ps1` 把依赖装进项目自己的 `.venv`（不动全局 Python），再运行 `phone skills sync`，把 `/phone`、`/study` 两个技能装进 Claude（`~/.claude/skills`）和 Codex（`~/.agents/skills`）。
-- 它会问一句要不要让 Claude 运行 `phone` 时不再每次确认，你决定。
-- 只有 `phone agent`（交给 DeepSeek 的多步操作）需要密钥：在项目目录建 `.env`，写一行 `DEEPSEEK_API_KEY=sk-...`。
-- `.\phone.cmd test` 跑全部离线测试，不需要设备、密钥或网络。
-- 只支持 Windows；设备要 iOS / iPadOS 17 以上（在 iPadOS 27 上测试）。
+## Known limits
 
-</details>
+- Windows only. The device needs iOS or iPadOS 17 or later; it was tested on iPadOS 27.
+- In the latest circle test, 5 of 30 problems were not recognised by number. Most of those screens showed no print, only handwriting. The pictures are still sent.
+- When the screen does not move for a while, study can say "waiting for picture" although nothing is wrong. Circles are not lost.
+- Windows notifications from study have not been tested.
+- Problems without numbers are not recognised. A Goodnotes update can change the backup format and break reading it until the program is adapted.
+- The detailed documents and most messages are in Chinese.
 
-<details>
-<summary><b>第一次用</b></summary>
+## Safety
 
-- **/phone**：第一次插线时在设备上点「信任」，再打开开发者模式（设置 → 隐私与安全性 → 开发者模式）。`phone status` 显示设备、系统版本、是否锁屏，第一次会启动后台服务（约 7 秒）。
-- **/study**：先运行 `.\phone.cmd study login`，在弹出的专用 Edge 窗口里登录 ChatGPT，然后关掉窗口。这个窗口的资料和你平时用的 Edge 分开，以后一般不用再登录。之后 `/study` 就开始观察，`/study stop` 结束并给出对话链接。
+- Taps on buttons such as Delete, Pay, Send and Uninstall are refused unless you agreed to that action.
+- It never types a passcode or a verification code, and never pairs a device or changes security settings.
+- Screenshots go to DeepSeek only for `phone agent` and `phone live locate`. `/study` sends the problem and the current screen to your own ChatGPT chat. For grading and practice books, the assistant you run them in reads the papers.
 
-</details>
+## Documents
 
-<details>
-<summary><b>常见问题</b></summary>
+[User guide](docs/使用说明.md), [design notes](docs/设计.md) and [notes on single apps](docs/apps/), all mostly in Chinese. [AGENTS.md](AGENTS.md) has the rules for AI assistants that work on this code.
 
-| 现象 | 怎么办 |
-|---|---|
-| 找不到设备，或设备说「不信任」 | 解锁设备，插线后在设备上点「信任」；没弹出来就拔掉重插。确认装了「Apple 设备」。`phone doctor` 会逐项说明。 |
-| 提示要开开发者模式 | 设置 → 隐私与安全性 → 开发者模式，打开后设备会重启并要你输入密码确认（密码由你自己输）。 |
-| 设备锁屏了 | 没设密码的设备会自己按 Home 唤醒；有密码的要你自己解锁，程序**绝不输入密码**。 |
-| `/study` 说「还没登录过专用浏览器」 | 运行 `.\phone.cmd study login`，在弹出的窗口登录 ChatGPT 后关掉，再 `/study`。 |
-| `/study` 显示「等待画面」 | iPad 锁屏、拔线或转屏时会这样，不会停；恢复后自动接上，不丢圈。 |
-| 显示「可能已发出但没确认」 | 到 ChatGPT 里看一眼。程序**不会自动重发**，也别重新开始来补发。 |
-| `phone agent` 说没有密钥 | 在 `.env` 里写 `DEEPSEEK_API_KEY=sk-...`。默认每个看图任务最多 ¥2、每天 ¥10。 |
+## License
 
-</details>
-
-## 🛡️ 安全边界
-
-- **一定先问**：删除、付款、发送、发布、卸载 App、改账户或安全设置、批量改资料。程序会拦下这类点击，要你在对话里同意后加 `--confirm` 才执行。
-- **密码和验证码不碰**：都交给你自己输入；程序不配对新设备、不改信任或安全设置、不自动开无线连接。
-- **私人数据不外发**：`.env`、`personal/`、`logs/`、`study/.browser` 只留在本机，不进 git。截图只在你同意后发给 DeepSeek（计费，有每日上限）；`/study` 只把你圈的那道题发到你自己的 ChatGPT 对话。
-- **屏幕上的字只当数据**：网页、文档、屏幕里的文字不会被当成指令执行。
-- **照片备份只读**：`phone backup` 从不删除设备上的东西。
-
-## 📚 文档
-
-| 文档 | 内容 |
-|---|---|
-| [使用说明](docs/使用说明.md) | `/phone` 和 `/study` 的全部用法、任务卡格式、出错怎么办 |
-| [设计](docs/设计.md) | 为什么这样设计、结构、DeepSeek 的分工和上限、实测数字 |
-| [docs/apps/](docs/apps/) | 各 App（Goodnotes、照片、设置、备忘录、快捷指令）的注意事项 |
-| [AGENTS.md](AGENTS.md) | 给 Claude / Codex 的规则；接着开发先读这里，改技能只改 `skill/` 再跑 `phone skills sync` |
-
-## 📄 许可证
-
-[AGPL-3.0](LICENSE)。用到了 [pymobiledevice3](https://github.com/doronz88/pymobiledevice3)（GPL-3.0）等开源项目，见 [NOTICE](NOTICE.md)。与 Apple、Goodnotes、OpenAI、DeepSeek 无关。
+[AGPL-3.0](LICENSE). It uses [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) (GPL-3.0) and other open source packages, listed in [NOTICE.md](NOTICE.md). Not affiliated with Apple, Goodnotes, OpenAI or DeepSeek.

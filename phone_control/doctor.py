@@ -1,4 +1,4 @@
-"""phone doctor — check everything `phone` needs, one line each: ✅ / ❌ + how to fix.
+"""phone doctor — check everything `phone` needs, one line each: ok / fail + how to fix.
 
     phone doctor [--device SERIAL]
 
@@ -21,7 +21,7 @@ RESULTS: list[tuple[bool, str, str]] = []
 
 def report(ok: bool, what: str, fix: str = "") -> bool:
     RESULTS.append((ok, what, fix))
-    print(("✅ " if ok else "❌ ") + what + ("" if ok or not fix else f"\n   → {fix}"), flush=True)
+    print(("ok    " if ok else "fail  ") + what + ("" if ok or not fix else f"\n      fix: {fix}"), flush=True)
     return ok
 
 
